@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Next Fit Allocation</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>Memory Management: Next Fit</h1>
+            <div class="metrics-dashboard">
+                <div class="metric-item">
+                    <span class="label">Memory Utilization</span>
+                    <span class="value" id="utilizationDisplay">0%</span>
+                </div>
+                <div class="metric-item">
+                    <span class="label">Total Internal Frag.</span>
+                    <span class="value" id="fragmentationDisplay">0 KB</span>
+                </div>
+                <div class="metric-item">
+                    <span class="label">Next Fit Pointer</span>
+                    <span class="value" id="pointerDisplay">F1</span>
+                </div>
+            </div>
+        </header>
+
+        <hr>
+
+        <section id="config-section">
+            <h2>1. Configure Memory Partitions (F)</h2>
+            <div class="input-group">
+                <label for="blockSizeInput">Partition Size (KB)</label>
+                <div class="row">
+                    <input type="number" id="blockSizeInput" placeholder="e.g. 500">
+                    <button onclick="addMemoryBlock()">Initialize Partition</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="job-section">
+            <h2>2. Job Submission</h2>
+            <div class="input-group">
+                <label for="jobSizeInput">Job Size (KB)</label>
+                <div class="row">
+                    <input type="number" id="jobSizeInput" placeholder="e.g. 120">
+                    <button onclick="addJob()">Submit Job</button>
+                </div>
+            </div>
+        </section>
+
+        <hr>
+
+        <section>
+            <h2>Memory State (Allocated Jobs)</h2>
+            <div id="memoryContainer" class="grid-container">
+                <div class="empty-state">No partitions initialized.</div>
+            </div>
+        </section>
+
+        <section>
+            <h2>Waiting Queue</h2>
+            <div id="waitingContainer" class="list-container">
+                <div class="empty-state">Queue is empty.</div>
+            </div>
+        </section>
+
+        <section>
+            <h2>Deallocation Log</h2>
+            <ul id="logContainer" class="log-list">
+                </ul>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
